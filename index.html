@@ -12,7 +12,7 @@
 <body><div class="layout">
 <aside class="sidebar"><div class="brand">PIXEL <span>STUDIO</span></div><div class="tag">Fikrini bul. Markanı kur. İşini büyüt.</div>
 <nav class="nav" id="nav">
-<button class="active" data-page="home">⌂ Genel Bakış</button><button data-page="ai">✦ Pixel AI</button><button data-page="ideas">◇ İş Fikri Laboratuvarı</button><button data-page="brand">✧ Marka Atölyesi</button><button data-page="builder">▣ Website Builder</button><button data-page="academy">▤ Pixel Academy</button><button data-page="connect">♧ Pixel Connect</button><button data-page="team">▦ Pixel Team</button><button data-page="market">🛍 Pixel Market</button><button data-page="company">🏢 Pixel Company</button><button data-page="voice">🎙 Pixel Voice</button><button data-page="events">📅 Pixel Events</button><button data-page="wallet">◈ Pixel Wallet</button><button data-page="profile">👤 Profilim</button><button data-page="admin">👑 Kurucu Paneli</button><button data-page="sim">◎ Şirket Simülatörü</button><button data-page="memory">▧ Proje Hafızası</button>
+<button class="active" data-page="home">⌂ Genel Bakış</button><button data-page="account">🔐 Hesap / Giriş</button><button data-page="ai">✦ Pixel AI</button><button data-page="ideas">◇ İş Fikri Laboratuvarı</button><button data-page="brand">✧ Marka Atölyesi</button><button data-page="builder">▣ Website Builder</button><button data-page="academy">▤ Pixel Academy</button><button data-page="connect">♧ Pixel Connect</button><button data-page="team">▦ Pixel Team</button><button data-page="market">🛍 Pixel Market</button><button data-page="company">🏢 Pixel Company</button><button data-page="voice">🎙 Pixel Voice</button><button data-page="events">📅 Pixel Events</button><button data-page="wallet">◈ Pixel Wallet</button><button data-page="profile">👤 Profilim</button><button data-page="admin">👑 Kurucu Paneli</button><button data-page="sim">◎ Şirket Simülatörü</button><button data-page="memory">▧ Proje Hafızası</button>
 </nav><div class="sidebottom">PIXEL STUDIO V5<br>Yerel prototip · Gerçek hesap/ödeme/ses sunucusu değildir</div></aside>
 <main><div class="topline"><span>Çalışma alanı / <span id="crumb">Genel Bakış</span></span><span class="pill">GENÇ GİRİŞİMCİLER İÇİN</span></div>
 <section class="page active" id="home"><div class="hero"><div class="eyebrow">Hayal et · Planla · Geliştir</div><h1>Pixel Studio'ya hoş geldin.</h1><p class="muted">Fikirlerini projeye dönüştür, ekip kur, öğren ve üret.</p></div><div class="stats"><div class="stat"><b>5.000 PC</b><span>Demo başlangıç bakiyesi</span></div><div class="stat"><b>17</b><span>Çalışma alanı</span></div><div class="stat"><b>V5</b><span>Prototip sürümü</span></div></div><div class="grid">
@@ -38,9 +38,51 @@
 <section class="page" id="admin"><div class="hero"><h1>Kurucu Paneli</h1><p class="muted">Kurucu yönetim ekranı taslağı.</p></div><div class="panel"><span class="badge">TASLAK · GÜVENLİ YETKİ DEĞİL</span><h3>Planlanan kurucu yetkileri</h3><ul><li>Tüm modülleri yönetme</li><li>Üyelikleri görüntüleme ve VIP süreleri tanımlama</li><li>Pixel Coin ve rozet yönetimi</li><li>Moderatör atama ve şikâyetleri inceleme</li><li>Duyuru ve etkinlik yayınlama</li></ul><div class="notice">Bu panel şu anda herkese açık bir prototip görünümüdür; gerçek yönetici yetkisi vermez. Güvenli kurucu yetkisi sunucu tarafında doğrulanmalı, giriş koruması ve iki aşamalı doğrulama kurulmalıdır. Gerçek kullanıcı verisi veya ödeme bilgisi girmeyin.</div></div></section>
 <section class="page" id="sim"><div class="hero"><h1>Şirket Simülatörü</h1><p class="muted">Sanal puanlarla karar verme pratiği yap.</p></div><div class="panel"><h2 id="simPoints">100</h2><p class="muted">Sanal puan</p><div class="actions"><button onclick="sim(20)">Kaliteyi geliştir (-20)</button><button onclick="sim(10)">Araştırma yap (-10)</button><button onclick="sim(15)">Tanıtım yap (-15)</button></div><p id="simMsg" class="muted"></p></div></section>
 <section class="page" id="memory"><div class="hero"><h1>Proje Hafızası</h1><p class="muted">Notlar bu tarayıcıda saklanır.</p></div><div class="panel"><div class="field"><label>Proje adı</label><input id="memName" value="Pixel Studio"></div><div class="field"><label>Hedef</label><textarea id="memGoal">Gençlerin fikirlerini güvenli öğrenme projelerine dönüştürmesine yardımcı olmak.</textarea></div><button class="primary" onclick="saveMemory()">Kaydet</button><p id="memStatus" class="tiny"></p></div></section>
+
+<section class="page" id="account">
+ <div class="hero"><div class="eyebrow">Hesap alanı · Arayüz taslağı</div><h1>Pixel Studio hesabın</h1><p class="muted">Kayıt ve giriş ekranlarının önizlemesi.</p></div>
+ <div class="grid">
+  <div class="panel">
+   <h2>Giriş yap</h2>
+   <div class="field"><label>E-posta</label><input type="email" id="loginEmail" autocomplete="email" placeholder="ornek@eposta.com"></div>
+   <div class="field"><label>Şifre</label><input type="password" id="loginPassword" autocomplete="current-password" placeholder="Şifren"></div>
+   <button class="primary" onclick="accountDemo('login')">Giriş ekranını dene</button>
+   <p class="tiny">Bu düğme gerçek oturum açmaz; yalnızca arayüz kontrolüdür.</p>
+  </div>
+  <div class="panel">
+   <h2>Yeni hesap oluştur</h2>
+   <div class="field"><label>Kullanıcı adı</label><input id="signupName" maxlength="24" placeholder="pixel_kullanici"></div>
+   <div class="field"><label>E-posta</label><input type="email" id="signupEmail" autocomplete="email" placeholder="ornek@eposta.com"></div>
+   <div class="field"><label>Şifre</label><input type="password" id="signupPassword" autocomplete="new-password" placeholder="En az 8 karakter"></div>
+   <button class="primary" onclick="accountDemo('signup')">Kayıt ekranını dene</button>
+   <p class="tiny">Bu prototip hesap oluşturmaz ve bilgilerini sunucuya göndermez.</p>
+  </div>
+ </div>
+ <div class="panel"><h3>Şifremi unuttum</h3><div class="field"><label>Hesabına ait e-posta</label><input type="email" id="resetEmail" placeholder="ornek@eposta.com"></div><button onclick="accountDemo('reset')">Sıfırlama ekranını dene</button><div id="accountOut" class="result hidden" aria-live="polite"></div></div>
+ <div class="notice">Güvenlik: Bu ekran henüz gerçek kayıt, giriş veya şifre sıfırlama yapmaz. Şifreler tarayıcıda saklanmaz. Gerçek hesaplar için uygun bir sunucu, kimlik doğrulama hizmeti, e-posta doğrulaması, hız sınırlaması ve güvenlik testleri gerekir. Kurucu yetkisi de yalnızca sunucu tarafında atanmalıdır.</div>
+</section>
+
 </main></div>
 <script>
-const names={home:'Genel Bakış',ai:'Pixel AI',ideas:'İş Fikri Laboratuvarı',brand:'Marka Atölyesi',builder:'Website Builder',academy:'Pixel Academy',connect:'Pixel Connect',team:'Pixel Team',market:'Pixel Market',company:'Pixel Company',voice:'Pixel Voice',events:'Pixel Events',wallet:'Pixel Wallet',profile:'Profilim',admin:'Kurucu Paneli',sim:'Şirket Simülatörü',memory:'Proje Hafızası'};
+const names={account:'Hesap / Giriş',home:'Genel Bakış',ai:'Pixel AI',ideas:'İş Fikri Laboratuvarı',brand:'Marka Atölyesi',builder:'Website Builder',academy:'Pixel Academy',connect:'Pixel Connect',team:'Pixel Team',market:'Pixel Market',company:'Pixel Company',voice:'Pixel Voice',events:'Pixel Events',wallet:'Pixel Wallet',profile:'Profilim',admin:'Kurucu Paneli',sim:'Şirket Simülatörü',memory:'Proje Hafızası'};
+
+function accountDemo(mode){
+ const out=document.getElementById('accountOut'); out.classList.remove('hidden');
+ if(mode==='login'){
+  const email=document.getElementById('loginEmail').value.trim();
+  const pw=document.getElementById('loginPassword').value;
+  out.textContent=(!email||!pw)?'Devam etmek için e-posta ve şifre alanlarını doldur.':'Giriş arayüzü çalışıyor. Gerçek oturum açma henüz bağlı değil.';
+ } else if(mode==='signup'){
+  const name=document.getElementById('signupName').value.trim();
+  const email=document.getElementById('signupEmail').value.trim();
+  const pw=document.getElementById('signupPassword').value;
+  out.textContent=(!name||!email||!pw)?'Kullanıcı adı, e-posta ve şifre alanlarını doldur.':(pw.length<8?'Şifre en az 8 karakter olmalı.':'Kayıt arayüzü kontrol edildi. Gerçek hesap henüz oluşturulmadı; bilgilerin kaydedilmedi.');
+ } else {
+  const email=document.getElementById('resetEmail').value.trim();
+  out.textContent=email?'Şifre sıfırlama ekranı hazır. Gerçek e-posta gönderimi henüz bağlı değil.':'Önce e-posta adresini yaz.';
+ }
+}
+
 function go(id){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));document.getElementById('crumb').textContent=names[id];}
 document.querySelectorAll('.nav button').forEach(b=>b.addEventListener('click',()=>go(b.dataset.page)));
 function showPlan(input,out){let t=document.getElementById(input).value.trim();let el=document.getElementById(out);el.classList.remove('hidden');el.textContent=t?`Fikir: ${t}\n\n1. Çözdüğün problemi tanımla.\n2. Hedef kullanıcıları belirle.\n3. Tek bir temel özellik seç.\n4. Küçük prototip hazırla.\n5. Geri bildirim al ve geliştir.`:'Önce fikrini yaz.'}
