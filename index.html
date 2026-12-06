@@ -506,5 +506,24 @@ async function loadMarketOrders(){const el=document.getElementById('marketOrderL
 async function setMarketOrderStatus(id,status){const {error}=await supabaseClient.rpc('pixel_market_set_order_status',{p_order_id:id,p_status:status});if(error){alert('Sipariş durumu güncellenemedi: '+error.message);return}loadMarketOrders()}
 
 renderPosts();loadXP();renderNotices();renderBlocked();
-refreshAuthState().then(()=>{if(currentUser){loadProfile();loadWallet();loadXP();}});
+refreshAuthState().then(()=>{if(currentUser){loadProfile();loadWallet();loadXP();}});// PIXEL VOICE - GERÇEK MİKROFON
+(()=>{
+const v=document.getElementById('voice');
+if(!v)return;
+const box=document.createElement('div');
+box.className='panel';
+box.innerHTML='<h2>🎙 Pixel Voice</h2><p id="pvStatus">Mikrofon hazır.</p><div id="pvText" class="result">Konuşman burada görünecek.</div><button class="primary" id="pvStart">🎙 Konuşmaya başla</button> <button id="pvStop">Durdur</button>';
+v.append(box);
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+let rec;
+document.getElementById('pvStart').onclick=()=>{
+if(!SR){document.getElementById('pvStatus').textContent='Tarayıcın ses tanımayı desteklemiyor.';return}
+rec=new SR();rec.lang='tr-TR';rec.continuous=true;
+rec.onstart=()=>document.getElementById('pvStatus').textContent='Dinliyorum...';
+rec.onresult=e=>{let t='';for(let i=e.resultIndex;i<e.results.length;i++)t+=e.results[i][0].transcript;document.getElementById('pvText').textContent=t};
+rec.onerror=e=>document.getElementById('pvStatus').textContent='Mikrofon hatası: '+e.error;
+rec.start();
+};
+document.getElementById('pvStop').onclick=()=>{if(rec)rec.stop();document.getElementById('pvStatus').textContent='Dinleme durduruldu.'};
+})();
 </script></body></html>
