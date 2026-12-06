@@ -32,8 +32,8 @@
 <aside class="sidebar"><div class="brand">PIXEL <span>STUDIO</span></div><div class="tag">Fikrini bul. Markanı kur. İşini büyüt.</div>
 <nav class="nav" id="nav">
 <button class="active" data-page="home">⌂ Genel Bakış</button><button data-page="account">🔐 Hesap / Giriş</button><button data-page="ai">✦ Pixel AI</button><button data-page="ideas">◇ İş Fikri Laboratuvarı</button><button data-page="brand">✧ Marka Atölyesi</button><button data-page="builder">▣ Website Builder</button><button data-page="academy">▤ Pixel Academy</button><button data-page="connect">♧ Pixel Connect</button><button data-page="team">▦ Pixel Team</button><button data-page="market">🛍 Pixel Market</button><button data-page="company">🏢 Pixel Company</button><button data-page="voice">🎙 Pixel Voice</button><button data-page="events">📅 Pixel Events</button><button data-page="wallet">◈ Pixel Wallet</button><button data-page="profile">👤 Profilim</button><button data-page="admin">👑 Kurucu Paneli</button><button data-page="sim">◎ Şirket Simülatörü</button><button data-page="memory">▧ Proje Hafızası</button><button data-page="community">💬 Topluluk</button><button data-page="reputation">🏆 İtibar Merkezi</button><button data-page="notifications">🔔 Bildirimler</button><button data-page="safety">🛡 Güvenlik Merkezi</button><button data-page="settings">⚙ Ayarlar</button><button data-page="help">❔ Yardım Merkezi</button>
-</nav><div class="sidebottom">PIXEL STUDIO V12<br>Yerel prototip · Gerçek hesap/ödeme/ses sunucusu değildir</div></aside>
-<main><div class="topline"><span>Çalışma alanı / <span id="crumb">Genel Bakış</span></span><span class="pill">PIXEL STUDIO V12 · SOSYAL PROFİL</span></div>
+</nav><div class="sidebottom">PIXEL STUDIO V12.1<br>Yerel prototip · Gerçek hesap/ödeme/ses sunucusu değildir</div></aside>
+<main><div class="topline"><span>Çalışma alanı / <span id="crumb">Genel Bakış</span></span><span class="pill">PIXEL STUDIO V12.1 · PROFİL KAYIT DÜZELTMESİ</span></div>
 <section class="page active" id="home"><div class="hero"><div class="eyebrow">Hayal et · Planla · Geliştir</div><h1>Pixel Studio'ya hoş geldin.</h1><p class="muted">Fikirlerini projeye dönüştür, ekip kur, öğren ve üret.</p></div><div class="stats"><div class="stat"><b>5.000 PC</b><span>Demo başlangıç bakiyesi</span></div><div class="stat"><b>24</b><span>Çalışma alanı</span></div><div class="stat"><b>V10</b><span>Prototip sürümü</span></div></div><div class="grid">
 <div class="card"><div class="emoji">✦</div><h3>Pixel AI</h3><p>Fikir ve proje planı taslakları hazırla.</p><div class="actions"><button onclick="go('ai')">Aç</button></div></div>
 <div class="card"><div class="emoji">🛍</div><h3>Pixel Market</h3><p>Dijital ürün ve projeleri sanal vitrine çıkar.</p><div class="actions"><button onclick="go('market')">Aç</button></div></div>
@@ -178,16 +178,38 @@ function showAvatar(url){
  else{img.removeAttribute('src');img.classList.add('hidden');placeholder.classList.remove('hidden');}
 }
 
+async function ensureProfileRow(){
+ if(!currentUser) throw new Error('Önce giriş yapmalısın.');
+ const {data:existing,error:readError}=await supabaseClient.from('profiles')
+  .select('id').eq('id',currentUser.id).maybeSingle();
+ if(readError) throw readError;
+ if(existing) return;
+ const meta=currentUser.user_metadata||{};
+ const initialName=String(meta.display_name||meta.name||'').trim();
+ const {error:insertError}=await supabaseClient.from('profiles').upsert({
+  id:currentUser.id,display_name:initialName||null,bio:'',privacy_mode:'public'
+ },{onConflict:'id'});
+ if(insertError) throw insertError;
+}
+
 async function loadProfile(){
  if(!currentUser)return;
- const {data,error}=await supabaseClient.from('profiles').select('display_name,bio,avatar_url,username,cover_url,privacy_mode').eq('id',currentUser.id).maybeSingle();
- if(error){console.warn('Profil okunamadı:',error.message);return;}
- if(data){
+ try{
+  await ensureProfileRow();
+  const {data,error}=await supabaseClient.from('profiles')
+   .select('display_name,bio,avatar_url,username,cover_url,privacy_mode')
+   .eq('id',currentUser.id).maybeSingle();
+  if(error) throw error;
+  if(!data) throw new Error('Profil kaydı bulunamadı. Supabase V12.1 SQL izinlerini kontrol et.');
   document.getElementById('displayName').value=data.display_name||'';
   document.getElementById('bio').value=data.bio||'';
   document.getElementById('profileUsername').value=data.username||'';
   document.getElementById('profilePrivacy').value=data.privacy_mode||'public';
   showAvatar(data.avatar_url||'');setCover(data.cover_url||'');renderMyPublicProfile(data);
+ }catch(error){
+  console.error('Profil yüklenemedi:',error);
+  const out=document.getElementById('profileOut');
+  if(out) out.textContent='Profil yüklenemedi: '+(error.message||'Bilinmeyen hata');
  }
 }
 
@@ -208,7 +230,9 @@ async function uploadAvatar(){
   if(uploadError)throw uploadError;
   const {data:urlData}=supabaseClient.storage.from('avatars').getPublicUrl(path);
   const avatar_url=urlData.publicUrl;
-  const {error:saveError}=await supabaseClient.from('profiles').update({avatar_url}).eq('id',currentUser.id);
+  await ensureProfileRow();
+  const {error:saveError}=await supabaseClient.from('profiles')
+   .upsert({id:currentUser.id,avatar_url},{onConflict:'id'});
   if(saveError)throw saveError;
   showAvatar(avatar_url+'?v='+Date.now());
   picker.value='';
@@ -239,7 +263,9 @@ async function uploadCover(){
  try{
   const {error:upErr}=await supabaseClient.storage.from('profile-covers').upload(path,file,{upsert:true,contentType:file.type,cacheControl:'3600'});if(upErr)throw upErr;
   const {data:urlData}=supabaseClient.storage.from('profile-covers').getPublicUrl(path),cover_url=urlData.publicUrl;
-  const {error:saveErr}=await supabaseClient.from('profiles').update({cover_url}).eq('id',currentUser.id);if(saveErr)throw saveErr;
+  await ensureProfileRow();
+  const {error:saveErr}=await supabaseClient.from('profiles')
+   .upsert({id:currentUser.id,cover_url},{onConflict:'id'});if(saveErr)throw saveErr;
   picker.value='';out.textContent='Kapak fotoğrafın yüklendi ve profiline kaydedildi.';await loadProfile();
  }catch(e){out.textContent='Kapak yüklenemedi: '+(e.message||'Bilinmeyen hata')+' · V12 SQL dosyasını ve izinleri kontrol et.';}
 }
@@ -330,9 +356,17 @@ async function saveProfile(){
  const username=cleanUsername(document.getElementById('profileUsername').value),privacy_mode=document.getElementById('profilePrivacy').value;
  if(username&&!/^[a-z0-9_]{3,24}$/.test(username)){out.textContent='Kullanıcı adı 3–24 karakter olmalı; yalnızca İngilizce harf, rakam ve alt çizgi kullan.';return;}
  out.textContent='Profil kaydediliyor…';
- const {error}=await supabaseClient.from('profiles').update({display_name,bio,username:username||null,privacy_mode}).eq('id',currentUser.id);
- if(error){out.textContent='Profil kaydedilemedi: '+error.message;return;}
- out.textContent='Profil bilgilerin kaydedildi.';await loadProfile();
+ try{
+  await ensureProfileRow();
+  const {error}=await supabaseClient.from('profiles').upsert({
+   id:currentUser.id,display_name,bio,username:username||null,privacy_mode
+  },{onConflict:'id'});
+  if(error) throw error;
+  out.textContent='Profil bilgilerin Supabase hesabına kaydedildi.';
+  await loadProfile();
+ }catch(error){
+  out.textContent='Profil kaydedilemedi: '+(error.message||'Bilinmeyen hata')+' · V12.1 SQL izinlerini kontrol et.';
+ }
 }
 let simPoints=100;function sim(n){if(simPoints<n){document.getElementById('simMsg').textContent='Yeterli sanal puan yok.';return}simPoints-=n;document.getElementById('simPoints').textContent=simPoints;document.getElementById('simMsg').textContent=n+' sanal puan harcandı.'}
 function saveMemory(){localStorage.setItem('pixelStudioV12Notes',JSON.stringify({name:document.getElementById('memName').value,goal:document.getElementById('memGoal').value}));document.getElementById('memStatus').textContent='Notlar bu tarayıcıya kaydedildi.'}
