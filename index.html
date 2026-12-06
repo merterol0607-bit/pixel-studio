@@ -532,4 +532,244 @@ rec.start();
 };
 document.getElementById('pvStop').onclick=()=>{if(rec)rec.stop();document.getElementById('pvStatus').textContent='Dinleme durduruldu.'};
 })();
+<style>
+#pixelSocial{margin-top:18px}
+#pixelSocial .ps-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+#pixelSocial .ps-card{background:var(--card);border:1px solid var(--line);border-radius:13px;padding:14px;margin:9px 0}
+#pixelSocial input,#pixelSocial textarea{width:100%;margin:6px 0;padding:11px;border-radius:9px}
+#pixelSocial button{margin:4px;padding:9px 12px}
+#pixelSocial .ps-muted{color:var(--muted);font-size:13px}
+#pixelSocial .ps-chat{max-height:300px;overflow:auto}
+</style>
+
+<div class="panel" id="pixelSocial">
+  <h2>🌐 Pixel Connect Sosyal Ağ</h2>
+  <p class="ps-muted">Diğer üyeleri keşfet, takip et ve arkadaşlarınla iletişim kur.</p>
+  <button class="primary" onclick="loadPixelConnect()">🔄 Sosyal ağı yenile</button>
+  <div id="psStatus" class="result">Yüklenmeye hazır.</div>
+
+  <div class="ps-grid">
+    <div class="ps-card">
+      <h3>🔎 Kullanıcıları keşfet</h3>
+      <input id="psSearch" placeholder="Kullanıcı adı veya isim ara">
+      <button onclick="searchPixelUsers()">Kullanıcıları ara</button>
+      <div id="psUsers"></div>
+    </div>
+
+    <div class="ps-card">
+      <h3>🤝 Gelen arkadaşlık istekleri</h3>
+      <div id="psRequests">Henüz yüklenmedi.</div>
+    </div>
+
+    <div class="ps-card">
+      <h3>👥 Arkadaşlarım</h3>
+      <div id="psFriends">Henüz yüklenmedi.</div>
+    </div>
+
+    <div class="ps-card">
+      <h3>🔔 Bildirimler</h3>
+      <div id="psNotifications">Henüz yüklenmedi.</div>
+    </div>
+  </div>
+
+  <div class="ps-card">
+    <h3>💬 Özel mesajlar</h3>
+    <label>Arkadaşının kullanıcı ID'si</label>
+    <input id="psChatUser" placeholder="Arkadaşının kullanıcı ID'si">
+    <button onclick="loadPixelMessages()">Sohbeti aç</button>
+    <div id="psChatMessages" class="ps-chat result">Bir arkadaş seçerek sohbeti aç.</div>
+    <textarea id="psMessageText" placeholder="Mesajını yaz..." maxlength="5000"></textarea>
+    <button class="primary" onclick="sendPixelMessage()">Mesaj gönder</button>
+  </div>
+</div>
+
+<script>
+(function(){
+  function psEscape(value){
+    return String(value ?? '').replace(/[&<>"']/g, c => ({
+      '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
+    }[c]));
+  }
+
+  function psStatus(message){
+    const el=document.getElementById('psStatus');
+    if(el) el.textContent=message;
+  }
+
+  function psUser(){
+    return typeof currentUser !== 'undefined' ? currentUser : null;
+  }
+
+  async function psProfiles(){
+    const {data,error}=await supabaseClient
+      .from('profiles')
+      .select('id,username,display_name,bio,avatar_url')
+      .limit(100);
+    if(error) throw error;
+    return data || [];
+  }
+
+  window.loadPixelConnect=async function(){
+    const user=psUser();
+    if(!user){psStatus('Önce hesabına giriş yapmalısın.');return;}
+    psStatus('Sosyal ağ yükleniyor...');
+    try{
+      await searchPixelUsers();
+      await loadPixelRequests();
+      await loadPixelFriends();
+      await loadPixelNotifications();
+      psStatus('Pixel Connect hazır! 💜');
+    }catch(e){
+      psStatus('Hata: '+e.message);
+    }
+  };
+
+  window.searchPixelUsers=async function(){
+    const user=psUser();
+    if(!user){psStatus('Önce giriş yapmalısın.');return;}
+    const box=document.getElementById('psUsers');
+    box.textContent='Kullanıcılar aranıyor...';
+    try{
+      const profiles=await psProfiles();
+      const term=(document.getElementById('psSearch').value||'').toLocaleLowerCase('tr');
+      const matches=profiles.filter(p=>
+        p.id!==user.id &&
+        (!term || [p.username,p.display_name,p.bio].some(x=>
+          String(x||'').toLocaleLowerCase('tr').includes(term)))
+      );
+      if(!matches.length){box.textContent='Eşleşen kullanıcı bulunamadı.';return;}
+      box.innerHTML=matches.map(p=>`
+        <div class="ps-card">
+          <b>${psEscape(p.display_name||p.username||'Pixel üyesi')}</b>
+          <div class="ps-muted">@${psEscape(p.username||'kullanici')}</div>
+          <p>${psEscape(p.bio||'Henüz biyografi eklenmemiş.')}</p>
+          <button onclick="followPixelUser('${psEscape(p.id)}')">➕ Takip et</button>
+          <button onclick="requestPixelFriend('${psEscape(p.id)}')">🤝 Arkadaş ekle</button>
+          <button onclick="choosePixelChat('${psEscape(p.id)}')">💬 Mesaj</button>
+        </div>`).join('');
+    }catch(e){box.textContent='Kullanıcılar yüklenemedi: '+e.message;}
+  };
+
+  window.followPixelUser=async function(id){
+    const user=psUser();
+    if(!user){psStatus('Giriş yapmalısın.');return;}
+    if(id===user.id){psStatus('Kendini takip edemezsin.');return;}
+    const {error}=await supabaseClient.from('pixel_follows').insert({
+      follower_id:user.id,following_id:id
+    });
+    psStatus(error?(error.code==='23505'?'Zaten takip ediyorsun.':'Takip başarısız: '+error.message):'Kullanıcı takip edildi! 💜');
+  };
+
+  window.requestPixelFriend=async function(id){
+    const user=psUser();
+    if(!user){psStatus('Giriş yapmalısın.');return;}
+    if(id===user.id){psStatus('Kendine istek gönderemezsin.');return;}
+    const {error}=await supabaseClient.from('pixel_friend_requests').insert({
+      sender_id:user.id,receiver_id:id,status:'pending'
+    });
+    psStatus(error?(error.code==='23505'?'Bu kişiye daha önce istek gönderilmiş.':'İstek gönderilemedi: '+error.message):'Arkadaşlık isteği gönderildi! 💜');
+  };
+
+  window.loadPixelRequests=async function(){
+    const user=psUser(),box=document.getElementById('psRequests');
+    if(!user)return;
+    const {data,error}=await supabaseClient.from('pixel_friend_requests')
+      .select('*').eq('receiver_id',user.id).eq('status','pending');
+    if(error){box.textContent='İstekler yüklenemedi: '+error.message;return;}
+    if(!data.length){box.textContent='Bekleyen arkadaşlık isteği yok.';return;}
+    box.innerHTML=data.map(r=>`
+      <div class="ps-card">
+        <div class="ps-muted">Gönderen kullanıcı: ${psEscape(r.sender_id)}</div>
+        <button onclick="acceptPixelFriend('${psEscape(r.id)}')">Kabul et</button>
+        <button onclick="rejectPixelFriend('${psEscape(r.id)}')">Reddet</button>
+      </div>`).join('');
+  };
+
+  window.acceptPixelFriend=async function(id){
+    const {error}=await supabaseClient.from('pixel_friend_requests')
+      .update({status:'accepted'}).eq('id',id);
+    psStatus(error?'İstek kabul edilemedi: '+error.message:'Arkadaşlık isteği kabul edildi!');
+    await loadPixelRequests();
+    await loadPixelFriends();
+  };
+
+  window.rejectPixelFriend=async function(id){
+    const {error}=await supabaseClient.from('pixel_friend_requests')
+      .update({status:'rejected'}).eq('id',id);
+    psStatus(error?'İstek reddedilemedi: '+error.message:'İstek reddedildi.');
+    await loadPixelRequests();
+  };
+
+  window.loadPixelFriends=async function(){
+    const user=psUser(),box=document.getElementById('psFriends');
+    if(!user)return;
+    const {data,error}=await supabaseClient.from('pixel_friend_requests')
+      .select('*').eq('status','accepted')
+      .or(`sender_id.eq.${user.id},receiver_id.eq.${user.id}`);
+    if(error){box.textContent='Arkadaşlar yüklenemedi: '+error.message;return;}
+    if(!data.length){box.textContent='Henüz arkadaşın yok.';return;}
+    box.innerHTML=data.map(r=>{
+      const id=r.sender_id===user.id?r.receiver_id:r.sender_id;
+      return `<div class="ps-card">
+        <div class="ps-muted">Kullanıcı ID: ${psEscape(id)}</div>
+        <button onclick="choosePixelChat('${psEscape(id)}')">💬 Sohbet et</button>
+      </div>`;
+    }).join('');
+  };
+
+  window.choosePixelChat=function(id){
+    document.getElementById('psChatUser').value=id;
+    loadPixelMessages();
+  };
+
+  window.loadPixelMessages=async function(){
+    const user=psUser(),other=document.getElementById('psChatUser').value.trim();
+    const box=document.getElementById('psChatMessages');
+    if(!user){box.textContent='Önce giriş yapmalısın.';return;}
+    if(!other){box.textContent='Arkadaşının kullanıcı ID'sini gir.';return;}
+    const {data,error}=await supabaseClient.from('pixel_messages')
+      .select('*')
+      .or(`and(sender_id.eq.${user.id},receiver_id.eq.${other}),and(sender_id.eq.${other},receiver_id.eq.${user.id})`)
+      .order('created_at',{ascending:true}).limit(100);
+    if(error){box.textContent='Mesajlar yüklenemedi: '+error.message;return;}
+    box.innerHTML=data.length?data.map(m=>`
+      <div class="ps-card">
+        <b>${m.sender_id===user.id?'Sen':'Arkadaşın'}:</b>
+        ${psEscape(m.content)}
+        <div class="ps-muted">${psEscape(new Date(m.created_at).toLocaleString('tr-TR'))}</div>
+      </div>`).join(''):'Henüz mesaj yok.';
+    box.scrollTop=box.scrollHeight;
+  };
+
+  window.sendPixelMessage=async function(){
+    const user=psUser(),other=document.getElementById('psChatUser').value.trim();
+    const input=document.getElementById('psMessageText');
+    const content=input.value.trim();
+    if(!user){psStatus('Önce giriş yapmalısın.');return;}
+    if(!other||!content){psStatus('Arkadaş ID ve mesaj gerekli.');return;}
+    const {error}=await supabaseClient.from('pixel_messages').insert({
+      sender_id:user.id,receiver_id:other,content
+    });
+    if(error){psStatus('Mesaj gönderilemedi: '+error.message);return;}
+    input.value='';
+    psStatus('Mesaj gönderildi!');
+    await loadPixelMessages();
+  };
+
+  window.loadPixelNotifications=async function(){
+    const user=psUser(),box=document.getElementById('psNotifications');
+    if(!user)return;
+    const {data,error}=await supabaseClient.from('pixel_notifications')
+      .select('*').eq('user_id',user.id)
+      .order('created_at',{ascending:false}).limit(30);
+    if(error){box.textContent='Bildirimler yüklenemedi: '+error.message;return;}
+    box.innerHTML=data.length?data.map(n=>`
+      <div class="ps-card">
+        <b>${psEscape(n.type)}</b>
+        <div class="ps-muted">${psEscape(new Date(n.created_at).toLocaleString('tr-TR'))}</div>
+      </div>`).join(''):'Henüz bildirim yok.';
+  };
+})();
+</script>
+
 </script></body></html>
