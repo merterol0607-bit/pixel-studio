@@ -506,7 +506,13 @@ async function loadMarketOrders(){const el=document.getElementById('marketOrderL
 async function setMarketOrderStatus(id,status){const {error}=await supabaseClient.rpc('pixel_market_set_order_status',{p_order_id:id,p_status:status});if(error){alert('Sipariş durumu güncellenemedi: '+error.message);return}loadMarketOrders()}
 
 renderPosts();loadXP();renderNotices();renderBlocked();
-refreshAuthState().then(()=>{if(currentUser){loadProfile();loadWallet();loadXP();}});// PIXEL VOICE - GERÇEK MİKROFON
+refreshAuthState().then(()=>{if(currentUser){loadProfile();loadWallet();loadXP();}});// PIXEL VOICE - GERÇEK MİKROFON// PIXEL VOICE - SESLİ CEVAP
+function pixelSpeak(text){
+ const msg=new SpeechSynthesisUtterance(text);
+ msg.lang='tr-TR';
+ msg.rate=1;
+ speechSynthesis.speak(msg);
+}
 (()=>{
 const v=document.getElementById('voice');
 if(!v)return;
