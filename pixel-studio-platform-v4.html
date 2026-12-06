@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pixel Studio</title>
+<style>
+:root{--bg:#0b0a12;--side:#100e1a;--panel:#171424;--panel2:#211b32;--line:#302744;--purple:#9874ff;--pink:#c17cff;--text:#f6f2ff;--muted:#aaa2bd;--green:#9de5bd}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% -10%,#28164a 0,transparent 42%),var(--bg);color:var(--text);font:15px/1.55 Inter,Segoe UI,Arial,sans-serif}
+button,input,textarea,select{font:inherit}button{cursor:pointer;color:var(--text);background:#28213c;border:1px solid var(--line);border-radius:11px;padding:10px 14px;transition:.15s}button:hover{border-color:var(--purple);background:#352950}
+.layout{min-height:100vh;display:grid;grid-template-columns:248px 1fr}.sidebar{background:rgba(14,12,23,.96);border-right:1px solid var(--line);padding:23px 15px;display:flex;flex-direction:column}.brand{font-size:22px;font-weight:850;letter-spacing:.8px;padding:0 9px}.brand span{color:var(--purple)}.tag{font-size:11px;color:var(--muted);padding:2px 9px 25px}.nav{display:grid;gap:6px}.nav button{text-align:left;background:transparent;border-color:transparent;color:var(--muted);padding:11px 12px}.nav button.active,.nav button:hover{color:white;background:#211a34;border-color:#3c3056}.sidebottom{margin-top:auto;padding:22px 9px 4px;color:var(--muted);font-size:11px}
+main{width:100%;max-width:1220px;margin:0 auto;padding:32px 38px}.topline{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:28px}.crumb{color:var(--muted);font-size:13px}.pill{border:1px solid #493768;color:#c9b8ff;border-radius:999px;padding:5px 10px;font-size:11px}
+h1{font-size:clamp(28px,4vw,42px);line-height:1.12;margin:7px 0 10px;letter-spacing:-.8px}h2{font-size:21px;margin:0 0 8px}h3{font-size:16px;margin:0 0 7px}.eyebrow{font-size:11px;letter-spacing:1.7px;text-transform:uppercase;color:#bca7ff;font-weight:750}.muted{color:var(--muted)}.hero{margin-bottom:25px}.hero p{max-width:700px;color:var(--muted);margin:0}.panel{background:linear-gradient(145deg,#191527,#13111e);border:1px solid var(--line);border-radius:17px;padding:20px;margin:16px 0}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:14px}.card{background:linear-gradient(145deg,#211b32,#191525);border:1px solid var(--line);border-radius:15px;padding:18px}.card p{color:var(--muted);margin:0;font-size:13px}.card .emoji{font-size:22px;margin-bottom:9px}.field{display:grid;gap:7px;margin:13px 0}.field label{font-size:12px;color:var(--muted)}input,textarea,select{width:100%;background:#0d0b15;border:1px solid #39304c;border-radius:10px;padding:12px;color:var(--text);outline:none}input:focus,textarea:focus,select:focus{border-color:var(--purple)}textarea{min-height:88px;resize:vertical}.primary{background:linear-gradient(100deg,#7657e8,#a65fe5);border:0;font-weight:700}.chatbox{height:390px;overflow:auto;display:flex;flex-direction:column;gap:12px;padding:4px 3px 14px}.bubble{max-width:90%;padding:12px 15px;border-radius:14px;white-space:pre-wrap;overflow-wrap:anywhere}.bot{background:#211b33;border:1px solid #3b3152;align-self:flex-start}.user{background:#5d45a8;align-self:flex-end}.chatinput{display:grid;grid-template-columns:1fr auto;gap:8px}.suggestions,.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.suggestions button{font-size:12px;padding:8px 10px}.tiny{font-size:11px;color:var(--muted)}.result{background:#211b32;border:1px solid #3b3152;border-radius:12px;padding:15px;margin-top:14px;white-space:pre-wrap}.status{color:var(--green);font-size:12px}.hidden{display:none!important}.statrow{display:flex;gap:10px;flex-wrap:wrap;margin-top:17px}.stat{background:#1d182c;border:1px solid var(--line);border-radius:12px;padding:12px 15px;min-width:120px}.stat b{display:block;font-size:20px}.stat span{font-size:11px;color:var(--muted)}
+@media(max-width:760px){.layout{grid-template-columns:1fr}.sidebar{border-right:0;border-bottom:1px solid var(--line);padding:13px}.brand{font-size:19px}.tag{padding-bottom:12px}.nav{grid-template-columns:repeat(2,minmax(0,1fr))}.nav button{font-size:12px;padding:8px}main{padding:20px 14px}.topline{margin-bottom:18px}.chatbox{height:340px}}
+</style></head>
+<body>
+<div class="layout">
+<aside class="sidebar">
+ <div class="brand">PIXEL <span>STUDIO</span></div><div class="tag">Fikrini bul. Markanı kur. İşini büyüt.</div>
+ <nav class="nav">
+  <button class="active" data-page="home">⌂　Genel Bakış</button>
+  <button data-page="ideas">◇　İş Fikri Laboratuvarı</button>
+  <button data-page="brandpage">✧　Marka Atölyesi</button>
+  <button data-page="webpage">▣　Web Sitesi Oluşturucu</button>
+  <button data-page="learn">▤　Eğitim Merkezi</button>
+  <button data-page="sim">◎　Şirket Simülatörü</button>
+  <button data-page="ai">✦　Pixel AI</button>
+  <button data-page="memory">▧　Proje Hafızası</button>
+ </nav><div class="sidebottom">PIXEL STUDIO V4<br>Yerel prototip · Veriler bu tarayıcıda</div>
+</aside>
+<main>
+<div class="topline"><div class="crumb">Çalışma alanı / <span id="crumb">Genel Bakış</span></div><span class="pill">GENÇ GİRİŞİMCİLER İÇİN</span></div>
+
+<section id="home" class="page">
+ <div class="hero"><div class="eyebrow">Hayal et · Planla · Geliştir</div><h1>Merhaba, girişimci.</h1><p>Fikirlerini düzenle, projelerini geliştir ve öğrenerek üret. İlk adım küçük olabilir; önemli olan başlaman.</p></div>
+ <div class="grid">
+  <div class="card"><div class="emoji">✦</div><h3>Pixel AI</h3><p>Oyun, girişim, marka ve web sitesi konularında konuya özel yardımcı yanıtlar.</p><div class="actions"><button onclick="go('ai')">Pixel AI'yi aç</button></div></div>
+  <div class="card"><div class="emoji">◇</div><h3>İş Fikri Laboratuvarı</h3><p>Fikrini problem, hedef kitle ve ilk sürüm adımlarına dönüştür.</p><div class="actions"><button onclick="go('ideas')">Fikrini geliştir</button></div></div>
+  <div class="card"><div class="emoji">▧</div><h3>Proje Hafızası</h3><p>Proje adını, hedefini ve notlarını kaydet; Pixel AI bu bilgileri yanıtlarında kullansın.</p><div class="actions"><button onclick="go('memory')">Hafızayı düzenle</button></div></div>
+ </div>
+ <div class="statrow"><div class="stat"><b>8</b><span>Çalışma alanı</span></div><div class="stat"><b>V4</b><span>Geliştirilmiş arayüz</span></div><div class="stat"><b>0 TL</b><span>Yerel prototip</span></div></div>
+ <div class="panel"><h3>Bu sürüm hakkında</h3><p class="muted">Pixel AI gerçek bir çevrimiçi yapay zekâ modeline bağlı değildir. Yazdığın isteğin konusunu algılayan yerel yanıt kuralları ve proje hafızasıyla çalışır. Gerçek AI bağlantısı içermez.</p></div>
+</section>
+
+<section id="ai" class="page hidden">
+ <div class="hero"><div class="eyebrow">Proje asistanın</div><h1>Pixel AI</h1><p>Ne yapmak istediğini anlat. Konuna göre fikirler, planlar ve sonraki adımlar hazırlayayım.</p></div>
+ <div class="panel">
+  <div id="chatlog" class="chatbox"><div class="bubble bot">Merhaba! Ben Pixel AI'nin yerel prototipiyim. Oyun geliştirme, girişim fikirleri, marka oluşturma ve web sitesi planlama konularında yardımcı olabilirim. Bugün ne üzerinde çalışıyoruz?</div></div>
+  <div class="chatinput"><input id="chatinput" placeholder="Örn. Gençler için 5 şirket fikri öner..." onkeydown="if(event.key==='Enter')send()"><button class="primary" onclick="send()">Gönder</button></div>
+  <div class="suggestions"><button onclick="ask('Gençler için 5 farklı şirket fikri öner.')">5 şirket fikri</button><button onclick="ask('2D platform oyunu yapmak istiyorum, nasıl başlarım?')">Oyun geliştir</button><button onclick="ask('Girişimim için marka adı ve slogan öner.')">Marka oluştur</button><button onclick="ask('Bir web sitesi yapmak için yol haritası hazırla.')">Web sitesi planla</button></div>
+  <p class="tiny">Pixel AI V4 · Yerel, kural tabanlı demo; gerçek AI değildir.</p>
+ </div>
+</section>
+
+<section id="ideas" class="page hidden">
+ <div class="hero"><div class="eyebrow">Fikirden ilk denemeye</div><h1>İş Fikri Laboratuvarı</h1><p>Fikrini yaz; onu küçük bir proje planına dönüştürelim.</p></div>
+ <div class="panel"><div class="field"><label>İş fikrin</label><textarea id="ideaText" placeholder="Hangi sorunu çözmek istiyorsun?"></textarea></div><button class="primary" onclick="planIdea()">Plan oluştur</button><div id="ideaResult" class="result hidden"></div></div>
+</section>
+
+<section id="brandpage" class="page hidden">
+ <div class="hero"><div class="eyebrow">Marka kimliği</div><h1>Marka Atölyesi</h1><p>Projenin konusuna uygun isim, slogan ve görsel yön taslağı oluştur.</p></div>
+ <div class="panel"><div class="field"><label>Marka konusu</label><input id="brandTopic" placeholder="Örn. gençler için oyun ve girişim platformu"></div><button class="primary" onclick="brandIdeas()">Marka taslağı oluştur</button><div id="brandResult" class="result hidden"></div></div>
+</section>
+
+<section id="webpage" class="page hidden">
+ <div class="hero"><div class="eyebrow">İlk sayfanı tasarla</div><h1>Web Sitesi Oluşturucu</h1><p>Başlık ve açıklama girerek basit bir sayfa önizlemesi hazırla.</p></div>
+ <div class="panel"><div class="field"><label>Site başlığı</label><input id="webTitle" placeholder="Projemin adı"></div><div class="field"><label>Açıklama</label><textarea id="webDesc" placeholder="Bu site ne sunuyor?"></textarea></div><button class="primary" onclick="previewSite()">Önizleme oluştur</button><div id="webResult" class="result hidden"></div></div>
+</section>
+
+<section id="learn" class="page hidden">
+ <div class="hero"><div class="eyebrow">Kendini geliştir</div><h1>Eğitim Merkezi</h1><p>Girişimcilik yolculuğunda kullanabileceğin kısa dersler.</p></div>
+ <div class="grid">
+  <div class="card"><h3>01 · Problem bulma</h3><p>İnsanların çözmek istediği gerçek bir ihtiyacı tanımla.</p></div>
+  <div class="card"><h3>02 · Hedef kitle</h3><p>Ürünün kimlere yardımcı olacağını belirle.</p></div>
+  <div class="card"><h3>03 · İlk sürüm</h3><p>En önemli tek özelliği çalışır hâle getir.</p></div>
+  <div class="card"><h3>04 · Geri bildirim</h3><p>Deneyen kişilerin yorumlarına göre geliştir.</p></div>
+ </div>
+</section>
+
+<section id="sim" class="page hidden">
+ <div class="hero"><div class="eyebrow">Öğrenme oyunu</div><h1>Şirket Simülatörü</h1><p>Gerçek para içermez. Sanal puanlarla karar verme pratiği yap.</p></div>
+ <div class="panel"><h3>Deneme şirketin</h3><p class="muted">Sanal puan bakiyesi</p><h1 id="points">100</h1><div class="actions"><button onclick="sim(20,'Ürün kalitesini geliştirdin')">Kaliteyi geliştir (-20)</button><button onclick="sim(10,'Kullanıcı araştırması yaptın')">Araştırma yap (-10)</button><button onclick="sim(15,'Tanıtım denemesi yaptın')">Tanıtım yap (-15)</button></div><p id="simMsg" class="muted">Bir karar seçerek başla.</p></div>
+</section>
+
+<section id="memory" class="page hidden">
+ <div class="hero"><div class="eyebrow">Kişisel çalışma alanın</div><h1>Proje Hafızası</h1><p>Bu bilgiler yalnızca bu tarayıcıda saklanır ve Pixel AI yanıtlarını kişiselleştirmek için kullanılır.</p></div>
+ <div class="panel">
+  <div class="field"><label>Proje adı</label><input id="mName"></div><div class="field"><label>Projenin amacı</label><textarea id="mGoal"></textarea></div><div class="field"><label>Hedef kullanıcılar</label><input id="mAudience"></div><div class="field"><label>Ek notlar</label><textarea id="mNotes"></textarea></div>
+  <div class="actions"><button class="primary" onclick="saveMemory()">Kaydet</button><button onclick="downloadNotes()">Notları dışa aktar</button><button onclick="resetMemory()">Temizle</button></div><p id="mStatus" class="status"></p>
+ </div>
+</section>
+</main></div>
+<script>
+const $=id=>document.getElementById(id);
+const defaults={name:'Pixel Studio',goal:'18 yaş altındaki gençlerin girişimcilik öğrenmesine ve kendi projelerini geliştirmesine yardımcı olan bir platform.',audience:'Genç girişimciler',notes:'Oyun yapmak ve bu siteyi geliştirmek.'};
+function memory(){try{return {...defaults,...JSON.parse(localStorage.getItem('pixelStudioV4')||'{}')}}catch(e){return defaults}}
+function saveMemory(){let m={name:$('mName').value,goal:$('mGoal').value,audience:$('mAudience').value,notes:$('mNotes').value};localStorage.setItem('pixelStudioV4',JSON.stringify(m));$('mStatus').textContent='Proje hafızası kaydedildi.'}
+function loadMemory(){let m=memory();$('mName').value=m.name;$('mGoal').value=m.goal;$('mAudience').value=m.audience;$('mNotes').value=m.notes}
+function resetMemory(){if(confirm('Proje hafızasını temizlemek istiyor musun?')){localStorage.removeItem('pixelStudioV4');loadMemory();$('mStatus').textContent='Hafıza temizlendi.'}}
+function downloadNotes(){let blob=new Blob([JSON.stringify(memory(),null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='pixel-studio-notlar.json';a.click();URL.revokeObjectURL(a.href)}
+const labels={home:'Genel Bakış',ideas:'İş Fikri Laboratuvarı',brandpage:'Marka Atölyesi',webpage:'Web Sitesi Oluşturucu',learn:'Eğitim Merkezi',sim:'Şirket Simülatörü',ai:'Pixel AI',memory:'Proje Hafızası'};
+function go(id){document.querySelectorAll('.page').forEach(x=>x.classList.add('hidden'));$(id).classList.remove('hidden');document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));$('crumb').textContent=labels[id]}
+document.querySelectorAll('.nav button').forEach(b=>b.onclick=()=>go(b.dataset.page));
+function bubble(t,who){let d=document.createElement('div');d.className='bubble '+who;d.textContent=t;$('chatlog').appendChild(d);$('chatlog').scrollTop=$('chatlog').scrollHeight}
+function ask(t){$('chatinput').value=t;send()}
+function send(){let q=$('chatinput').value.trim();if(!q)return;bubble(q,'user');$('chatinput').value='';bubble(answer(q),'bot')}
+function answer(q){
+ const s=q.toLocaleLowerCase('tr-TR'),m=memory();
+ const ctx='\n\nProje hafızan: '+(m.name||'Proje adı belirtilmemiş')+' — '+(m.goal||'Amaç belirtilmemiş')+' Hedef kullanıcılar: '+(m.audience||'Belirtilmemiş')+'.';
+ if(/5|beş|farklı.*fik|şirket fik|iş fikri öner|girişim fikri öner/.test(s)&&/(fik|şirket|girişim|iş)/.test(s)){
+ return 'Gençler için 5 şirket / girişim fikri:\n\n1. **Oyun Atölyesi:** Gençlerin basit oyunlar tasarlayıp projelerini sergileyebileceği bir platform.\n   İlk sürüm: Oyun fikirleri panosu ve örnek mini oyun.\n\n2. **Ders Arkadaşı:** Öğrencilerin konuları kısa anlatımlarla ve çalışma kartlarıyla öğrenebileceği uygulama.\n   İlk sürüm: Bir ders için 10 mini konu kartı.\n\n3. **Tasarım Pazarı:** Genç tasarımcıların dijital çizim ve tasarım portfolyosu hazırlayabileceği alan.\n   İlk sürüm: Profil ve proje galerisi.\n\n4. **Kulüp Kurucu:** Okul kulüplerinin etkinlik ve proje planlamasına yardımcı olan araç.\n   İlk sürüm: Etkinlik takvimi ve görev listesi.\n\n5. **Genç Girişim Rehberi:** Gençlerin fikirlerini adım adım iş planına dönüştürmesine yardımcı olan eğitim platformu.\n   İlk sürüm: Fikir formu, kısa dersler ve proje takip sayfası.\n\n**Başlangıç önerisi:** Önce tek bir fikri seç, hedef kullanıcılarla konuş ve en küçük deneme sürümünü hazırla. Gerçek şirket kurma veya para işlemleri yerine şimdilik öğrenme ve prototip geliştirmeye odaklan.'+ctx;
+ }
+ if(/oyun|game|unity|godot|karakter|platform oyunu|2d|3d/.test(s)){
+  let dimension=/3d/.test(s)?'3D':/2d/.test(s)?'2D':'henüz seçilmemiş';
+  return 'Oyun geliştirme planı:\n\n1. **Tür:** Platform, bulmaca, macera veya simülasyon türlerinden birini seç.\n2. **Temel oynanış:** Oyuncunun yapacağı tek ana hareketi belirle.\n3. **İlk bölüm:** Tek bir küçük bölüm ve basit bir karakter tasarla.\n4. **Prototip:** Önce hareket ve etkileşimi çalıştır; görselleri sonra iyileştir.\n5. **Test:** Birkaç kişiye denet ve nerede zorlandıklarını not et.\n\nAlgıladığım hedef: '+dimension+' oyun. Bir sonraki karar: Oyunun türü ne olacak?'+ctx;
+ }
+ if(/marka|logo|isim|slogan|renk|tasarım/.test(s)){
+  return 'Marka oluşturma çalışma planı:\n\n**İsim fikirleri:** NovaGenç, FikirKüpü, PixelNest, BaşlangıçLab, GençAtölye.\n**Slogan taslağı:** “Fikrini bul. Markanı kur. İşini büyüt.”\n**Görsel kimlik:** Koyu mor/siyah zemin, mor vurgu rengi, sade ikonlar ve okunaklı yazı.\n\nSonraki adım: Bu isimlerden birini seçmeden önce benzer isim ve marka kullanımlarını araştır; ardından hedef kitlenden görüş al.'+ctx;
+ }
+ if(/web|site|html|css|kod|yazılım|uygulama/.test(s)){
+  return 'Web sitesi geliştirme yol haritası:\n\n1. **Amaç:** Ziyaretçi siteye geldiğinde ne yapabilmeli?\n2. **Sayfalar:** Ana sayfa, özellikler, eğitim ve proje alanı gibi temel sayfaları belirle.\n3. **İlk sürüm:** Önce ana sayfa ve tek bir çalışan özellik oluştur.\n4. **Tasarım:** Mobil ekrana uyumlu, kolay gezilen bir arayüz hazırla.\n5. **Test:** Bağlantıları, yazıları ve telefon görünümünü kontrol et.\n\nPixel Studio için ilk sürüm önerim: Ana sayfa + İş Fikri Laboratuvarı + Proje Hafızası.'+ctx;
+ }
+ if(/hedef kitle|kullanıcı|müşteri|problem|sorun/.test(s)){
+  return 'Hedef kitle ve problem analizi:\n\n1. Kimin sorun yaşadığını net tarif et.\n2. Bu kişilerin hangi işi yapmakta zorlandığını öğren.\n3. Şu anda kullandıkları çözümleri listele.\n4. Senin çözümünün hangi noktada daha faydalı olacağını belirle.\n5. Küçük bir prototipi kullanıcılarla dene.\n\nPixel Studio için olası hedef kitle: fikirlerini güvenli biçimde öğrenme projelerine dönüştürmek isteyen gençler. Bu varsayımı genç kullanıcılarla ve güvenilir yetişkin/öğretmen geri bildirimiyle test et.'+ctx;
+ }
+ if(/şirket|girişim|iş kur|platform|proje/.test(s)){
+  return 'Girişim projesini geliştirmek için önerim:\n\n1. Çözülecek problemi tek cümleyle yaz.\n2. Hedef kullanıcı grubunu tanımla.\n3. En çok ihtiyaç duyulan tek özelliği seç.\n4. Ücretsiz ve küçük bir deneme sürümü hazırla.\n5. Kullanıcı geri bildirimleriyle iyileştir.\n\nPixel Studio fikrinde iyi bir başlangıç; kısa eğitimler, proje hafızası ve fikir geliştirme alanını birlikte sunan sade bir ilk sürüm olabilir.'+ctx;
+ }
+ if(/merhaba|selam|hey|naber/.test(s))return 'Merhaba! Bugün oyun geliştirme, girişim fikri, marka tasarımı veya web sitesi konularından hangisine odaklanalım?'+ctx;
+ if(/teşekkür|sağ ol/.test(s))return 'Rica ederim! Bir sonraki küçük adımı seçip birlikte planlayabiliriz.'+ctx;
+ return 'İsteğini aldım. Sana daha hedefli yardımcı olmak için konuyu biraz netleştirelim:\n\n• Oyun geliştirme\n• İş / girişim fikri\n• Marka ve tasarım\n• Web sitesi ve kodlama\n• Hedef kitle ve proje planı\n\nBu başlıklardan hangisiyle ilgili olduğunu veya ulaşmak istediğin sonucu yaz; ona göre adım adım bir taslak hazırlayayım.'+ctx;
+}
+function planIdea(){let t=$('ideaText').value.trim();$('ideaResult').classList.remove('hidden');$('ideaResult').textContent=t?'Fikir: '+t+'\n\nProblem: Hangi ihtiyacı çözdüğünü tanımla.\nHedef kitle: Bu ihtiyacı yaşayan küçük bir grup belirle.\nİlk sürüm: Tek temel özellik seç.\nDeneme: Prototipi birkaç kişiye kullandır.\nGeliştirme: Geri bildirimde en çok tekrar eden ihtiyacı ele al.':'Önce fikrini yaz.'}
+function brandIdeas(){let t=$('brandTopic').value.trim()||'genç girişimciler için dijital platform';$('brandResult').classList.remove('hidden');$('brandResult').textContent='Marka konusu: '+t+'\n\nİsim önerileri: NovaGenç · FikirKüpü · PixelNest · BaşlangıçLab · GençAtölye\nSlogan: Fikrini bul. Markanı kur. İşini büy.\nGörsel yön: Koyu zemin, mor vurgu, sade ikonlar ve kolay okunur yazı.\n\nNot: İsimleri kullanmadan önce benzer marka ve alan adlarını kontrol et.'}
+function previewSite(){let t=$('webTitle').value.trim()||'Yeni Projem',d=$('webDesc').value.trim()||'Projem hakkında kısa bilgi.';$('webResult').classList.remove('hidden');$('webResult').textContent=t+'\n\n'+d+'\n\nÖnizleme taslağı oluşturuldu. Bu alan gerçek bir site yayımlamaz.'}
+let points=100;function sim(cost,msg){if(points<cost){$('simMsg').textContent='Yeterli sanal puan kalmadı.';return}points-=cost;$('points').textContent=points;$('simMsg').textContent=msg+'. '+cost+' sanal puan harcandı. Gerçek para kullanılmaz.'}
+loadMemory();
+</script></body></html>
