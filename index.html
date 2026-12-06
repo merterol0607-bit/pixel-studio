@@ -2,7 +2,7 @@
 <html lang="tr">
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Pixel Studio</title>
+<title>Pixel Studio V5</title>
 <style>
 :root{--bg:#0b0a12;--side:#100e1a;--panel:#171424;--panel2:#211b32;--line:#302744;--purple:#9874ff;--pink:#c17cff;--text:#f6f2ff;--muted:#aaa2bd;--green:#9de5bd}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% -10%,#28164a 0,transparent 42%),var(--bg);color:var(--text);font:15px/1.55 Inter,Segoe UI,Arial,sans-serif}
@@ -25,7 +25,7 @@ h1{font-size:clamp(28px,4vw,42px);line-height:1.12;margin:7px 0 10px;letter-spac
   <button data-page="sim">◎　Şirket Simülatörü</button>
   <button data-page="ai">✦　Pixel AI</button>
   <button data-page="memory">▧　Proje Hafızası</button>
- </nav><div class="sidebottom">PIXEL STUDIO V4<br>Yerel prototip · Veriler bu tarayıcıda</div>
+ </nav><div class="sidebottom">PIXEL STUDIO V5<br>V5 · Yerel prototip · Gerçek AI bağlantısı yok · Veriler bu tarayıcıda</div>
 </aside>
 <main>
 <div class="topline"><div class="crumb">Çalışma alanı / <span id="crumb">Genel Bakış</span></div><span class="pill">GENÇ GİRİŞİMCİLER İÇİN</span></div>
@@ -92,10 +92,10 @@ h1{font-size:clamp(28px,4vw,42px);line-height:1.12;margin:7px 0 10px;letter-spac
 <script>
 const $=id=>document.getElementById(id);
 const defaults={name:'Pixel Studio',goal:'18 yaş altındaki gençlerin girişimcilik öğrenmesine ve kendi projelerini geliştirmesine yardımcı olan bir platform.',audience:'Genç girişimciler',notes:'Oyun yapmak ve bu siteyi geliştirmek.'};
-function memory(){try{return {...defaults,...JSON.parse(localStorage.getItem('pixelStudioV4')||'{}')}}catch(e){return defaults}}
-function saveMemory(){let m={name:$('mName').value,goal:$('mGoal').value,audience:$('mAudience').value,notes:$('mNotes').value};localStorage.setItem('pixelStudioV4',JSON.stringify(m));$('mStatus').textContent='Proje hafızası kaydedildi.'}
+function memory(){try{return {...defaults,...JSON.parse(localStorage.getItem('pixelStudioV5')||'{}')}}catch(e){return defaults}}
+function saveMemory(){let m={name:$('mName').value,goal:$('mGoal').value,audience:$('mAudience').value,notes:$('mNotes').value};localStorage.setItem('pixelStudioV5',JSON.stringify(m));$('mStatus').textContent='Proje hafızası kaydedildi.'}
 function loadMemory(){let m=memory();$('mName').value=m.name;$('mGoal').value=m.goal;$('mAudience').value=m.audience;$('mNotes').value=m.notes}
-function resetMemory(){if(confirm('Proje hafızasını temizlemek istiyor musun?')){localStorage.removeItem('pixelStudioV4');loadMemory();$('mStatus').textContent='Hafıza temizlendi.'}}
+function resetMemory(){if(confirm('Proje hafızasını temizlemek istiyor musun?')){localStorage.removeItem('pixelStudioV5');loadMemory();$('mStatus').textContent='Hafıza temizlendi.'}}
 function downloadNotes(){let blob=new Blob([JSON.stringify(memory(),null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='pixel-studio-notlar.json';a.click();URL.revokeObjectURL(a.href)}
 const labels={home:'Genel Bakış',ideas:'İş Fikri Laboratuvarı',brandpage:'Marka Atölyesi',webpage:'Web Sitesi Oluşturucu',learn:'Eğitim Merkezi',sim:'Şirket Simülatörü',ai:'Pixel AI',memory:'Proje Hafızası'};
 function go(id){document.querySelectorAll('.page').forEach(x=>x.classList.add('hidden'));$(id).classList.remove('hidden');document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));$('crumb').textContent=labels[id]}
@@ -104,30 +104,119 @@ function bubble(t,who){let d=document.createElement('div');d.className='bubble '
 function ask(t){$('chatinput').value=t;send()}
 function send(){let q=$('chatinput').value.trim();if(!q)return;bubble(q,'user');$('chatinput').value='';bubble(answer(q),'bot')}
 function answer(q){
- const s=q.toLocaleLowerCase('tr-TR'),m=memory();
- const ctx='\n\nProje hafızan: '+(m.name||'Proje adı belirtilmemiş')+' — '+(m.goal||'Amaç belirtilmemiş')+' Hedef kullanıcılar: '+(m.audience||'Belirtilmemiş')+'.';
- if(/5|beş|farklı.*fik|şirket fik|iş fikri öner|girişim fikri öner/.test(s)&&/(fik|şirket|girişim|iş)/.test(s)){
- return 'Gençler için 5 şirket / girişim fikri:\n\n1. **Oyun Atölyesi:** Gençlerin basit oyunlar tasarlayıp projelerini sergileyebileceği bir platform.\n   İlk sürüm: Oyun fikirleri panosu ve örnek mini oyun.\n\n2. **Ders Arkadaşı:** Öğrencilerin konuları kısa anlatımlarla ve çalışma kartlarıyla öğrenebileceği uygulama.\n   İlk sürüm: Bir ders için 10 mini konu kartı.\n\n3. **Tasarım Pazarı:** Genç tasarımcıların dijital çizim ve tasarım portfolyosu hazırlayabileceği alan.\n   İlk sürüm: Profil ve proje galerisi.\n\n4. **Kulüp Kurucu:** Okul kulüplerinin etkinlik ve proje planlamasına yardımcı olan araç.\n   İlk sürüm: Etkinlik takvimi ve görev listesi.\n\n5. **Genç Girişim Rehberi:** Gençlerin fikirlerini adım adım iş planına dönüştürmesine yardımcı olan eğitim platformu.\n   İlk sürüm: Fikir formu, kısa dersler ve proje takip sayfası.\n\n**Başlangıç önerisi:** Önce tek bir fikri seç, hedef kullanıcılarla konuş ve en küçük deneme sürümünü hazırla. Gerçek şirket kurma veya para işlemleri yerine şimdilik öğrenme ve prototip geliştirmeye odaklan.'+ctx;
+ const s=q.toLocaleLowerCase('tr-TR').replace(/[İI]/g,'i'),m=memory();
+ const ctx='
+
+Proje hafızan: '+(m.name||'Proje adı belirtilmemiş')+' — '+(m.goal||'Amaç belirtilmemiş')+' Hedef kullanıcılar: '+(m.audience||'Belirtilmemiş')+'.';
+ const asksHome=/ana sayfa|anasayfa|landing page|web sitesi|site tasarla|sayfa tasarla|sayfa oluştur|site oluştur|arayüz tasarla|web tasarımı/.test(s);
+ const asksBrand=/marka|logo|isim öner|slogan|renk paleti|görsel kimlik/.test(s);
+ const asksIdeas=/(5|beş|farklı|öner)/.test(s)&&/(fik|şirket|girişim|iş)/.test(s);
+ const asksGame=/oyun|game|unity|godot|karakter|platform oyunu|2d|3d/.test(s);
+ const asksWeb=/web|site|html|css|kod|yazılım|uygulama/.test(s);
+ const asksPlan=/plan|yol haritası|nereden başlam|nasıl başla|adım adım/.test(s);
+
+ // İstenen çıktı türünü konu kelimelerinden önce kontrol et.
+ if(asksHome){
+   const project=/oyun atölyesi/.test(s)?'Oyun Atölyesi':(/ders arkadaşı/.test(s)?'Ders Arkadaşı':(/tasarım pazarı/.test(s)?'Tasarım Pazarı':(m.name||'Yeni Proje')));
+   return project+' — ana sayfa taslağı
+
+'+
+   '1. ÜST MENÜ
+Logo: '+project+' | Keşfet | Projeler | Eğitimler | Hakkında
+
+'+
+   '2. KARŞILAMA ALANI
+Başlık: Fikrini oyuna dönüştür!
+Açıklama: Oyun fikirlerini keşfet, küçük projeler geliştir ve çalışmalarını toplulukla paylaş.
+Ana buton: Hemen keşfet
+İkinci buton: Nasıl çalışır?
+
+'+
+   '3. ÖNE ÇIKAN ÖZELLİKLER
+• Fikir panosu — yeni oyun fikirleri bul ve düzenle.
+• Mini oyunlar — basit örnekleri incele ve öğren.
+• Proje galerisi — geliştirdiğin çalışmaları sergile.
+
+'+
+   '4. NASIL ÇALIŞIR?
+Fikrini seç → İlk prototipini hazırla → Test et → Projeni paylaş.
+
+'+
+   '5. ALT BÖLÜM
+Kısa açıklama, Sık Sorulan Sorular ve iletişim bağlantısı.
+
+'+
+   'Tasarım yönü: Pixel Studio ile uyumlu koyu arka plan, mor vurgu, büyük ve okunaklı başlıklar, mobil uyumlu kartlar. Bu bir içerik ve yerleşim taslağıdır; henüz yayımlanmış bir web sitesi değildir.'+ctx;
  }
- if(/oyun|game|unity|godot|karakter|platform oyunu|2d|3d/.test(s)){
-  let dimension=/3d/.test(s)?'3D':/2d/.test(s)?'2D':'henüz seçilmemiş';
-  return 'Oyun geliştirme planı:\n\n1. **Tür:** Platform, bulmaca, macera veya simülasyon türlerinden birini seç.\n2. **Temel oynanış:** Oyuncunun yapacağı tek ana hareketi belirle.\n3. **İlk bölüm:** Tek bir küçük bölüm ve basit bir karakter tasarla.\n4. **Prototip:** Önce hareket ve etkileşimi çalıştır; görselleri sonra iyileştir.\n5. **Test:** Birkaç kişiye denet ve nerede zorlandıklarını not et.\n\nAlgıladığım hedef: '+dimension+' oyun. Bir sonraki karar: Oyunun türü ne olacak?'+ctx;
+ if(asksIdeas){
+   return 'Gençler için 5 girişim fikri:
+
+1. Oyun Atölyesi — gençlerin mini oyunlar üretip sergilediği öğrenme platformu. İlk sürüm: fikir panosu ve örnek mini oyun.
+2. Ders Arkadaşı — kısa konu anlatımları ve çalışma kartları. İlk sürüm: tek ders için 10 kart.
+3. Tasarım Portfolyosu — genç tasarımcıların çalışmalarını sergilemesi. İlk sürüm: profil ve galeri.
+4. Kulüp Planlayıcı — okul kulüpleri için etkinlik ve görev takibi. İlk sürüm: takvim ve görev listesi.
+5. Genç Girişim Rehberi — fikirleri öğrenme projelerine dönüştürme. İlk sürüm: fikir formu ve proje takip sayfası.
+
+Başlangıç: Bir fikri seç, küçük bir prototip hazırla ve güvenli bir ortamda geri bildirim al. Şimdilik öğrenme ve denemeye odaklan.'+ctx;
  }
- if(/marka|logo|isim|slogan|renk|tasarım/.test(s)){
-  return 'Marka oluşturma çalışma planı:\n\n**İsim fikirleri:** NovaGenç, FikirKüpü, PixelNest, BaşlangıçLab, GençAtölye.\n**Slogan taslağı:** “Fikrini bul. Markanı kur. İşini büyüt.”\n**Görsel kimlik:** Koyu mor/siyah zemin, mor vurgu rengi, sade ikonlar ve okunaklı yazı.\n\nSonraki adım: Bu isimlerden birini seçmeden önce benzer isim ve marka kullanımlarını araştır; ardından hedef kitlenden görüş al.'+ctx;
+ if(asksBrand){
+   return 'Marka taslağı
+
+İsim seçenekleri: NovaGenç, FikirKüpü, PixelNest, BaşlangıçLab, GençAtölye.
+Slogan: “Fikrini bul. Markanı kur. İşini büyüt.”
+Renk paleti: Gece moru (#0B0A12), koyu panel (#171424), canlı mor (#9874FF), açık metin (#F6F2FF).
+Logo yönü: Basit geometrik piksel simgesi ve okunaklı yazı.
+
+Sonraki adım: 2 isim seçip hedef kullanıcıların hangisini daha anlaşılır bulduğunu sor. Kullanımdan önce benzer marka adlarını kontrol et.'+ctx;
  }
- if(/web|site|html|css|kod|yazılım|uygulama/.test(s)){
-  return 'Web sitesi geliştirme yol haritası:\n\n1. **Amaç:** Ziyaretçi siteye geldiğinde ne yapabilmeli?\n2. **Sayfalar:** Ana sayfa, özellikler, eğitim ve proje alanı gibi temel sayfaları belirle.\n3. **İlk sürüm:** Önce ana sayfa ve tek bir çalışan özellik oluştur.\n4. **Tasarım:** Mobil ekrana uyumlu, kolay gezilen bir arayüz hazırla.\n5. **Test:** Bağlantıları, yazıları ve telefon görünümünü kontrol et.\n\nPixel Studio için ilk sürüm önerim: Ana sayfa + İş Fikri Laboratuvarı + Proje Hafızası.'+ctx;
+ if(asksGame){
+   const dim=/3d/.test(s)?'3D':/2d/.test(s)?'2D':'henüz seçilmemiş';
+   return 'Oyun geliştirme planı
+
+1. Türü seç: platform, bulmaca, macera veya simülasyon.
+2. Ana oynanışı tanımla: oyuncu ne yapacak?
+3. Küçük prototip kur: tek karakter, tek mekanik ve tek bölüm.
+4. Kontrolleri ve etkileşimleri dene.
+5. Birkaç test oyuncusundan geri bildirim al.
+
+Algıladığım hedef: '+dim+' oyun. Önce tek bir oynanabilir bölüm yap; kapsamı küçük tut.'+ctx;
+ }
+ if(asksWeb){
+   return 'Web sitesi geliştirme planı
+
+1. Amacı ve ziyaretçinin yapacağı ana işlemi belirle.
+2. Ana sayfa, özellikler ve hakkında bölümlerini planla.
+3. Önce mobil uyumlu tek sayfa hazırla.
+4. Başlık, açıklama ve belirgin bir eylem butonu ekle.
+5. Bağlantıları ve telefon görünümünü test et.
+
+İstersen “... için ana sayfa tasarla” diye yaz; sana bölüm bölüm sayfa taslağı çıkarayım.'+ctx;
  }
  if(/hedef kitle|kullanıcı|müşteri|problem|sorun/.test(s)){
-  return 'Hedef kitle ve problem analizi:\n\n1. Kimin sorun yaşadığını net tarif et.\n2. Bu kişilerin hangi işi yapmakta zorlandığını öğren.\n3. Şu anda kullandıkları çözümleri listele.\n4. Senin çözümünün hangi noktada daha faydalı olacağını belirle.\n5. Küçük bir prototipi kullanıcılarla dene.\n\nPixel Studio için olası hedef kitle: fikirlerini güvenli biçimde öğrenme projelerine dönüştürmek isteyen gençler. Bu varsayımı genç kullanıcılarla ve güvenilir yetişkin/öğretmen geri bildirimiyle test et.'+ctx;
+   return 'Hedef kitle ve problem analizi
+
+1. Kimin hangi konuda zorlandığını tanımla.
+2. Bu kişilerin mevcut çözümlerini öğren.
+3. En sık karşılaşılan ihtiyacı seç.
+4. Küçük bir prototip hazırla.
+5. Geri bildirimleri not edip geliştir.
+
+Varsayımını gerçek kullanıcı görüşmeleriyle test et; kişisel bilgileri gereksiz yere toplama.'+ctx;
  }
  if(/şirket|girişim|iş kur|platform|proje/.test(s)){
-  return 'Girişim projesini geliştirmek için önerim:\n\n1. Çözülecek problemi tek cümleyle yaz.\n2. Hedef kullanıcı grubunu tanımla.\n3. En çok ihtiyaç duyulan tek özelliği seç.\n4. Ücretsiz ve küçük bir deneme sürümü hazırla.\n5. Kullanıcı geri bildirimleriyle iyileştir.\n\nPixel Studio fikrinde iyi bir başlangıç; kısa eğitimler, proje hafızası ve fikir geliştirme alanını birlikte sunan sade bir ilk sürüm olabilir.'+ctx;
+   return 'Proje geliştirme planı
+
+1. Çözülecek problemi bir cümleyle yaz.
+2. Hedef kullanıcıyı belirle.
+3. İlk sürümde yalnızca bir temel özellik seç.
+4. Çalışan küçük bir prototip oluştur.
+5. Geri bildirimlerle iyileştir.
+
+Önce öğrenme ve prototip geliştirmeye odaklan; gerçek para işlemleri gerektiren adımlara girme.'+ctx;
  }
- if(/merhaba|selam|hey|naber/.test(s))return 'Merhaba! Bugün oyun geliştirme, girişim fikri, marka tasarımı veya web sitesi konularından hangisine odaklanalım?'+ctx;
- if(/teşekkür|sağ ol/.test(s))return 'Rica ederim! Bir sonraki küçük adımı seçip birlikte planlayabiliriz.'+ctx;
- return 'İsteğini aldım. Sana daha hedefli yardımcı olmak için konuyu biraz netleştirelim:\n\n• Oyun geliştirme\n• İş / girişim fikri\n• Marka ve tasarım\n• Web sitesi ve kodlama\n• Hedef kitle ve proje planı\n\nBu başlıklardan hangisiyle ilgili olduğunu veya ulaşmak istediğin sonucu yaz; ona göre adım adım bir taslak hazırlayayım.'+ctx;
+ if(/merhaba|selam|hey|naber/.test(s))return 'Merhaba! Bugün fikir geliştirme, oyun, marka veya web sitesi tasarımı üzerinde çalışabiliriz.'+ctx;
+ if(/teşekkür|sağ ol/.test(s))return 'Rica ederim! Hazır olduğunda projenin bir sonraki adımını planlayabiliriz.'+ctx;
+ return 'İsteğini aldım. İstediğin çıktıyı daha iyi anlayabilmem için ne hazırlamamı istediğini açıkça yaz: ana sayfa taslağı, oyun planı, marka taslağı, girişim fikirleri veya proje yol haritası.'+ctx;
 }
 function planIdea(){let t=$('ideaText').value.trim();$('ideaResult').classList.remove('hidden');$('ideaResult').textContent=t?'Fikir: '+t+'\n\nProblem: Hangi ihtiyacı çözdüğünü tanımla.\nHedef kitle: Bu ihtiyacı yaşayan küçük bir grup belirle.\nİlk sürüm: Tek temel özellik seç.\nDeneme: Prototipi birkaç kişiye kullandır.\nGeliştirme: Geri bildirimde en çok tekrar eden ihtiyacı ele al.':'Önce fikrini yaz.'}
 function brandIdeas(){let t=$('brandTopic').value.trim()||'genç girişimciler için dijital platform';$('brandResult').classList.remove('hidden');$('brandResult').textContent='Marka konusu: '+t+'\n\nİsim önerileri: NovaGenç · FikirKüpü · PixelNest · BaşlangıçLab · GençAtölye\nSlogan: Fikrini bul. Markanı kur. İşini büy.\nGörsel yön: Koyu zemin, mor vurgu, sade ikonlar ve kolay okunur yazı.\n\nNot: İsimleri kullanmadan önce benzer marka ve alan adlarını kontrol et.'}
